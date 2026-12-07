@@ -141,10 +141,11 @@ const Compact = React.forwardRef<HTMLDivElement, CompactProps<React.MouseEvent<H
         style={{ display: 'flex', margin: '0 4px 3px 0' }}
       >
         <EditableInput
+          aria-label="Hex"
           onChange={(evn, val) => handleHex(val, evn)}
           labelStyle={{ paddingRight: 5, marginTop: -1 }}
           value={hex.toLocaleUpperCase()}
-          label={<div style={{ width: 8, height: 8, backgroundColor: `#${hex}` }} />}
+          label={<div aria-hidden="true" style={{ width: 8, height: 8, backgroundColor: `#${hex}` }} />}
           inputStyle={{
             outline: 'none',
             boxShadow: 'initial',
