@@ -70,3 +70,10 @@ it('Block Input onChange', async () => {
   fireEvent.blur(input!);
   expect((input as any).value).toEqual('#93BEE6');
 });
+
+it('Block hex input has an accessible name', async () => {
+  render(<Block color="#D9E3F0" />);
+  const input = screen.getByRole('textbox', { name: 'Hex' });
+  expect(input).toBeInTheDocument();
+  expect(input).toHaveValue('#D9E3F0');
+});

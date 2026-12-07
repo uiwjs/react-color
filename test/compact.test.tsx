@@ -115,3 +115,10 @@ it('Compact Input value === "" onChange', async () => {
   fireEvent.change(input!, { target: { value: '' } });
   expect(handleChange).not.toHaveReturned();
 });
+
+it('Compact hex input has an accessible name', async () => {
+  render(<Compact color="#D9E3F0" />);
+  const input = screen.getByRole('textbox', { name: 'Hex' });
+  expect(input).toBeInTheDocument();
+  expect(input).toHaveValue('D9E3F0');
+});

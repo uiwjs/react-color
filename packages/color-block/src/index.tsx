@@ -104,6 +104,7 @@ const Block = React.forwardRef<HTMLDivElement, BlockProps>((props, ref) => {
         onChange={handleChange}
       />
       <EditableInput
+        aria-label="Hex"
         value={hex.toLocaleUpperCase()}
         onChange={(evn, val) => handleHex(val, evn)}
         onBlur={(evn) => {

@@ -115,6 +115,14 @@ declare const EditableInput: React.ForwardRefExoticComponent<EditableInputProps 
 export default EditableInput;
 ```
 
+### Accessibility
+
+A text `label` is rendered as a `<label>` linked to the input, which gives the input its accessible name. If you don't pass a text `label` (for example, no label at all or a purely visual one such as a colour swatch), pass `aria-label` so screen readers and tools like Lighthouse can identify the field:
+
+```jsx
+<EditableInput aria-label="Hex" value="FF0000" />
+```
+
 <!--footer-dividing-->
 
 ## Contributors
