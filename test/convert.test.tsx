@@ -482,3 +482,9 @@ it('Converts XY to HEX', () => {
   expect(xyToHex({ x: 0.0, y: 0.0, bri: 0 })).toBe('#000000');
   expect(xyToHex({ x: 0.26194888875915034, y: 0.23128809648982562, bri: 0.863027753196167 })).toBe('#4780f1');
 });
+
+it('Converts color => hexToRgba expands the 4-digit #RGBA shorthand', () => {
+  expect(hexToRgba('#f008')).toEqual({ r: 255, g: 0, b: 0, a: 0x88 / 255 });
+  expect(hexToRgba('f008')).toEqual({ r: 255, g: 0, b: 0, a: 0x88 / 255 });
+  expect(hexToRgba('#fff')).toEqual({ r: 255, g: 255, b: 255, a: 1 });
+});

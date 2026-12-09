@@ -214,8 +214,9 @@ export type HexColor = `#${string}`;
 export const hexToHsva = (hex: string): HsvaColor => rgbaToHsva(hexToRgba(hex));
 export const hexToRgba = (hex: string): RgbaColor => {
   const htemp = hex.replace('#', '');
-  if (/^#?/.test(hex) && htemp.length === 3) {
-    hex = `#${htemp.charAt(0)}${htemp.charAt(0)}${htemp.charAt(1)}${htemp.charAt(1)}${htemp.charAt(2)}${htemp.charAt(2)}`;
+  if (htemp.length === 3 || htemp.length === 4) {
+    // Expand the #RGB and #RGBA shorthands by doubling every digit.
+    hex = `#${htemp.replace(/./g, (c) => c + c)}`;
   }
   const reg = new RegExp(`[A-Za-z0-9]{2}`, 'g');
   const [r, g, b = 0, a] = hex.match(reg)!.map((v) => parseInt(v, 16));
