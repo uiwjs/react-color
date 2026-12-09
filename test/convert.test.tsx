@@ -137,7 +137,7 @@ it('Converts HEX to RGBA', () => {
 });
 
 it('Converts HEX to HSVA', () => {
-  expect(hexToHsva('#aaaa')).toMatchObject({ h: 60, s: 100, v: 66.66666666666666, a: 1 });
+  expect(hexToHsva('#aaaa00')).toMatchObject({ h: 60, s: 100, v: 66.66666666666666, a: 1 });
   expect(hexToHsva('#ffffff')).toMatchObject({ h: 0, s: 0, v: 100, a: 1 });
   expect(hexToHsva('#ffff00')).toMatchObject({ h: 60, s: 100, v: 100, a: 1 });
   expect(hexToHsva('#ff0000')).toMatchObject({ h: 0, s: 100, v: 100, a: 1 });
@@ -156,6 +156,8 @@ it('Converts shorthand HEX to HSVA', () => {
   expect(hexToHsva('#FF0')).toMatchObject({ h: 60, s: 100, v: 100, a: 1 });
   expect(hexToHsva('#F00')).toMatchObject({ h: 0, s: 100, v: 100, a: 1 });
   expect(hexToHsva('#ABC')).toMatchObject({ h: 210, s: 16.666666666666664, v: 80, a: 1 });
+  // #aaaa is #RGBA shorthand (#aaaaaaaa), not the 6-digit yellow #aaaa00.
+  expect(hexToHsva('#aaaa')).toMatchObject({ h: 0, s: 0, v: (0xaa / 255) * 100, a: 0xaa / 255 });
 });
 
 it('Converts HSVA to HEX', () => {
