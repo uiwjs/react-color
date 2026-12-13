@@ -454,6 +454,8 @@ it('Validates HEX colors', () => {
   // valid strings
   expect(validHex('#8c0dba')).toBe(true);
   expect(validHex('aabbcc')).toBe(true);
+  expect(validHex('#f008')).toBe(true);
+  expect(validHex('f008')).toBe(true);
   expect(validHex('#ABC')).toBe(true);
   expect(validHex('123')).toBe(true);
   // out of [0-F] range
@@ -461,6 +463,8 @@ it('Validates HEX colors', () => {
   // wrong length
   expect(validHex('#12')).toBe(false);
   expect(validHex('#12345')).toBe(false);
+  expect(validHex('#aabbccd')).toBe(false);
+  expect(validHex('aabbccd')).toBe(false);
   // empty
   expect(validHex('')).toBe(false);
   // @ts-ignore

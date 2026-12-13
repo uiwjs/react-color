@@ -244,3 +244,14 @@ it('EditableInput Input Number', async () => {
   await user.tab(); // blur
   expect(elm.value).toEqual('0.15');
 });
+
+it('does not emit a partial alpha byte as a hex color', () => {
+  const onChange = jest.fn();
+  render(<EditableInput label="Hex" value="aabbcc" onChange={onChange} />);
+  const input = screen.getByRole('textbox');
+  fireEvent.change(input, { target: { value: 'aabbccd' } });
+  expect(onChange).not.toHaveBeenCalled();
+
+  fireEvent.change(input, { target: { value: 'aabbccdd' } });
+  expect(onChange).toHaveBeenCalledWith(expect.anything(), 'aabbccdd');
+});
