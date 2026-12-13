@@ -52,6 +52,7 @@ const Alpha = React.forwardRef<HTMLDivElement, AlphaProps>((props, ref) => {
     style,
     onChange,
     pointer,
+    tabIndex,
     ...other
   } = props;
 
@@ -187,6 +188,7 @@ const Alpha = React.forwardRef<HTMLDivElement, AlphaProps>((props, ref) => {
       />
       <Interactive
         {...innerProps}
+        tabIndex={innerProps.tabIndex ?? tabIndex}
         style={{
           ...innerProps.style,
           inset: 0,
