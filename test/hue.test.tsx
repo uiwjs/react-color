@@ -107,3 +107,9 @@ it('Hue direction === vertical', async () => {
   fireEvent.mouseDown(elm, { clientX: 1 });
   expect(elm.style).toHaveProperty('_values', { inset: '0', outline: 'none', position: 'absolute', 'z-index': '1' });
 });
+
+it('Hue forwards tabIndex to the interactive element', () => {
+  const { container } = render(<Hue hue={209} tabIndex={-1} innerProps={{ title: 'hue-tab-index' }} />);
+  expect(screen.getByTitle('hue-tab-index').getAttribute('tabindex')).toEqual('-1');
+  expect(container.firstChild).not.toHaveAttribute('tabindex');
+});

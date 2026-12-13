@@ -444,3 +444,14 @@ it('Alpha renders a custom pointer and falls back when pointer is not a function
   rerender(<Alpha hsva={hsva} pointer={'x' as unknown as () => JSX.Element} />);
   expect(document.querySelector('.w-color-alpha-pointer')).toBeInTheDocument();
 });
+
+it('Alpha forwards tabIndex to the interactive element', () => {
+  const { container, rerender } = render(
+    <Alpha tabIndex={-1} innerProps={{ title: 'alpha-tab-index' }} hsva={{ h: 0, s: 0, v: 68, a: 1 }} />,
+  );
+  expect(screen.getByTitle('alpha-tab-index').getAttribute('tabindex')).toEqual('-1');
+  expect(container.firstChild).not.toHaveAttribute('tabindex');
+
+  rerender(<Alpha tabIndex={-1} innerProps={{ title: 'alpha-tab-index', tabIndex: 2 }} hsva={{ h: 0, s: 0, v: 68, a: 1 }} />);
+  expect(screen.getByTitle('alpha-tab-index').getAttribute('tabindex')).toEqual('2');
+});
