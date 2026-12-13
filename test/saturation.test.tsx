@@ -271,3 +271,8 @@ it('Saturation forwards callback refs, object refs, and ignores plain objects', 
   unmount();
   expect(callback.mock.calls.some((call) => call[0] === null)).toBe(true);
 });
+
+it('Saturation respects a custom tabIndex', () => {
+  render(<Saturation title="sat-tab-index" tabIndex={-1} hsva={{ h: 0, s: 0, v: 68, a: 1 }} />);
+  expect(screen.getByTitle('sat-tab-index').getAttribute('tabindex')).toEqual('-1');
+});

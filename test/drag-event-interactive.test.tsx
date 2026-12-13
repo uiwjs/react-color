@@ -202,3 +202,10 @@ it('Interactive ignores mousedown when the container ref is empty', () => {
   props.onMouseDown({ nativeEvent: new FakeMouseEvent('mousedown', { pageX: 1, pageY: 1 }) });
   expect(onDown).not.toHaveBeenCalled();
 });
+
+it('Interactive respects a custom tabIndex', () => {
+  const { getByTitle, rerender } = render(<Interactive title="tab-index" tabIndex={-1} />);
+  expect(getByTitle('tab-index').getAttribute('tabindex')).toEqual('-1');
+  rerender(<Interactive title="tab-index" />);
+  expect(getByTitle('tab-index').getAttribute('tabindex')).toEqual('0');
+});

@@ -10,7 +10,7 @@ export interface InteractiveProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const Interactive = React.forwardRef<HTMLDivElement, InteractiveProps>((props, ref) => {
-  const { prefixCls = 'w-color-interactive', className, onMove, onDown, ...reset } = props;
+  const { prefixCls = 'w-color-interactive', className, onMove, onDown, tabIndex = 0, ...reset } = props;
   const container = useRef<HTMLDivElement | null>(null);
   const hasTouched = useRef(false);
   const [isDragging, setDragging] = useState(false);
@@ -97,7 +97,7 @@ const Interactive = React.forwardRef<HTMLDivElement, InteractiveProps>((props, r
         touchAction: 'none',
       }}
       ref={setContainerRef}
-      tabIndex={0}
+      tabIndex={tabIndex}
       onMouseDown={handleMoveStart}
       onTouchStart={handleMoveStart}
     />
