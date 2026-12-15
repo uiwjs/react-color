@@ -135,6 +135,21 @@ it('Chrome HUE MouseClick onChange', async () => {
   fireEvent(elm as Element, new FakeMouseEvent('mousedown', { pageX: 1, pageY: 12 }));
   expect(handleChange).toHaveReturnedWith('#e6939399');
 });
+it('Chrome hue slider moves with a grayscale hex color', async () => {
+  const Wrapper = () => {
+    const [hex, setHex] = React.useState('#ffffff');
+    return <Chrome color={hex} onChange={(color) => setHex(color.hex)} />;
+  };
+  const { container } = render(<Wrapper />);
+  const elm = container.querySelector('.w-color-hue .w-color-interactive');
+  const pointer = container.querySelector('.w-color-hue .w-color-alpha-pointer') as HTMLElement;
+  const before = pointer.style.left;
+  fireEvent(elm as Element, new FakeMouseEvent('mousedown', { pageX: 100, pageY: 12 }));
+  const after = (container.querySelector('.w-color-hue .w-color-alpha-pointer') as HTMLElement).style.left;
+  expect(after).not.toEqual(before);
+  expect(after).not.toEqual('0%');
+});
+
 it('Chrome ALPHA MouseClick onChange', async () => {
   const handleChange = jest.fn((color) => color.hexa);
   const { container } = render(<Chrome color="#93BEE699" onChange={handleChange} />);
