@@ -3,13 +3,12 @@
   <br>
   <br>
 
-  <a href="https://apps.apple.com/app/apple-store/id6757860829?pt=80185800&ct=jay&mt=8">
-    <img alt="SubList" width="400" src="https://jaywcjlove.github.io/sponsor/SubList.jpg">
+
+  <a href="https://screensage.pro/">
+    <img alt="ScreenSage Pro" width="400" src="https://jaywcjlove.github.io/sponsor/screensage.png">
   </a>
   <br>
-  <a href="https://apps.apple.com/app/apple-store/id6757860829?pt=80185800&ct=jay&mt=8">
-    SubList - Bill Reminder & Renewal Alerts
-  </a>
+  <a href="https://screensage.pro/">ScreenSage Pro, record beautiful screen recordings in minutes on macOS</a>
   <br><br>
 
 </div>
