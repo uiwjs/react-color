@@ -88,3 +88,32 @@ it('ShadeSlider direction === vertical', async () => {
   elm.focus();
   fireEvent.mouseDown(elm, { clientX: 1 });
 });
+
+it.each([
+  ['horizontal', false],
+  ['horizontal', true],
+  ['vertical', false],
+  ['vertical', true],
+] as const)('ShadeSlider keeps the pointer where the shade is picked (%s, reverse: %s)', (direction, reverse) => {
+  const handleChange = jest.fn();
+  const { container } = render(
+    <ShadeSlider
+      innerProps={{ title: 'test' }}
+      pointer={({ left, top }) => <i data-position={left ?? top} />}
+      direction={direction}
+      reverse={reverse}
+      hsva={{ h: 0, s: 0, v: 75, a: 1 }}
+      onChange={handleChange}
+    />,
+  );
+  const elm = screen.getByTitle('test');
+  expect(container.querySelector('i')).toHaveAttribute('data-position', '25%');
+
+  elm.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 200 }) as DOMRect;
+  const press = new MouseEvent('mousedown', { bubbles: true, buttons: 1 });
+  fireEvent(elm, Object.assign(press, { pageX: 50, pageY: 50 }));
+  expect(handleChange).toHaveBeenLastCalledWith({ v: 75 });
+
+  fireEvent.keyDown(elm, { key: direction === 'vertical' ? 'ArrowUp' : 'ArrowLeft' });
+  expect(handleChange.mock.lastCall[0].v).toBeCloseTo(76);
+});
