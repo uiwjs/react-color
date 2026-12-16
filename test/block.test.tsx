@@ -77,3 +77,13 @@ it('Block hex input has an accessible name', async () => {
   expect(input).toBeInTheDocument();
   expect(input).toHaveValue('#D9E3F0');
 });
+
+it('Block keeps the whole hex when the input is left without editing', async () => {
+  const handleChange = jest.fn();
+  render(<Block color="#93BEE6" onChange={handleChange} />);
+  const input = screen.getByRole('textbox', { name: 'Hex' });
+  fireEvent.focus(input);
+  fireEvent.blur(input);
+  expect(input).toHaveValue('#93BEE6');
+  expect(handleChange).not.toHaveBeenCalled();
+});
