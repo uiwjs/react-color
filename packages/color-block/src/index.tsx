@@ -109,6 +109,8 @@ const Block = React.forwardRef<HTMLDivElement, BlockProps>((props, ref) => {
         onChange={(evn, val) => handleHex(val, evn)}
         onBlur={(evn) => {
           const value = evn.target.value;
+          // Typing strips the `#`, so a leading `#` means the value was not edited.
+          if (/^#/.test(value)) return;
           evn.target.value = value.slice(0, 6);
           handleHex(value.slice(0, 6), evn);
         }}
