@@ -88,7 +88,7 @@ export const hsvaToHslaString = (hsva: HsvaColor): string => {
 // Same number/unit grammar as `hslaStringToHsva`. Alpha is the raw matched number:
 // `0.5` stays `0.5`, and `39%` stays `39` (see the documented `hslStringToHsla` result).
 const hslaMatcher =
-  /hsla?\(?\s*(-?\d*\.?\d+)(deg|rad|grad|turn)?[,\s]+(-?\d*\.?\d+)%?[,\s]+(-?\d*\.?\d+)%?,?\s*[/\s]*(-?\d*\.?\d+)?(%)?\s*\)?/i;
+  /hsla?\(?\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(deg|rad|grad|turn)?[,\s]+([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)%?[,\s]+([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)%?,?\s*[/\s]*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)?(%)?\s*\)?/i;
 
 export const hslStringToHsla = (str: string): HslaColor => {
   const match = hslaMatcher.exec(str);
@@ -151,7 +151,7 @@ export const hsvaToHsla = ({ h, s, v, a }: HsvaColor): HslaColor => {
 
 export const hsvaStringToHsva = (hsvString: string): HsvaColor => {
   const matcher =
-    /hsva?\(?\s*(-?\d*\.?\d+)(deg|rad|grad|turn)?[,\s]+(-?\d*\.?\d+)%?[,\s]+(-?\d*\.?\d+)%?,?\s*[/\s]*(-?\d*\.?\d+)?(%)?\s*\)?/i;
+    /hsva?\(?\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(deg|rad|grad|turn)?[,\s]+([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)%?[,\s]+([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)%?,?\s*[/\s]*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)?(%)?\s*\)?/i;
   const match = matcher.exec(hsvString);
 
   if (!match) return { h: 0, s: 0, v: 0, a: 1 };
@@ -175,13 +175,14 @@ const angleUnits: Record<string, number> = {
 };
 
 export const parseHue = (value: string, unit = 'deg'): number => {
-  return Number(value) * (angleUnits[unit] || 1);
+  // CSS units are ASCII case-insensitive: `0.5TURN` is half a turn, like `0.5turn`.
+  return Number(value) * (angleUnits[unit.toLowerCase()] || 1);
 };
 
 export const hsvStringToHsva = hsvaStringToHsva;
 export const rgbaStringToHsva = (rgbaString: string): HsvaColor => {
   const matcher =
-    /rgba?\(?\s*(-?\d*\.?\d+)(%)?[,\s]+(-?\d*\.?\d+)(%)?[,\s]+(-?\d*\.?\d+)(%)?,?\s*[/\s]*(-?\d*\.?\d+)?(%)?\s*\)?/i;
+    /rgba?\(?\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(%)?[,\s]+([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(%)?[,\s]+([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(%)?,?\s*[/\s]*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)?(%)?\s*\)?/i;
   const match = matcher.exec(rgbaString);
 
   if (!match) return { h: 0, s: 0, v: 0, a: 1 };

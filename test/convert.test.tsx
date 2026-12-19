@@ -57,6 +57,11 @@ it('Converts color => hslString To Hsl', () => {
   expect(hslStringToHsla('hsl(1.5708rad, 20%, 10%)')).toEqual({ h: 90.00021045914971, s: 20, l: 10 });
   expect(hslStringToHsla('hsl(120.5 50% 50% / 0.25)')).toEqual({ h: 120.5, s: 50, l: 50, a: 0.25 });
   expect(hslStringToHsla('hsla(0, 0%, 0%, 0)')).toEqual({ h: 0, s: 0, l: 0, a: 0 });
+  // CSS <number> allows a leading `+` and an exponent, and units are case-insensitive.
+  expect(hslStringToHsla('hsl(+120, 50%, 50%)')).toEqual({ h: 120, s: 50, l: 50 });
+  expect(hslStringToHsla('hsl(1.2e2, 50%, 50%)')).toEqual({ h: 120, s: 50, l: 50 });
+  expect(hslStringToHsla('hsl(0.5TURN, 25%, 32%)')).toEqual({ h: 180, s: 25, l: 32 });
+  expect(hslStringToHsla('hsl(100GRAD, 50%, 50%)')).toEqual({ h: 90, s: 50, l: 50 });
 });
 
 it('Converts color => HEX to ColorResult', () => {
@@ -379,6 +384,8 @@ it('Converts HSV string to HSVA', () => {
     v: 10,
     a: 1,
   });
+  expect(hsvStringToHsva('hsv(0.25Turn 20% 10%)')).toMatchObject({ h: 90, s: 20, v: 10, a: 1 });
+  expect(rgbStringToHsva('rgb(+255, 0, 0)')).toMatchObject({ h: 0, s: 100, v: 100, a: 1 });
 });
 
 it('Converts HSVA string to HSVA', () => {
