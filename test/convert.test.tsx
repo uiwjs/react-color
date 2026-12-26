@@ -500,6 +500,13 @@ it('Converts XY to RGB', () => {
   });
 });
 
+it('Clamps an XY color outside of the RGB gamut', () => {
+  expect(xyToRgb({ x: 0.1, y: 0.8, bri: 0.1 })).toEqual({ r: 0, g: 255, b: 0 });
+  expect(xyToRgb({ x: 1, y: 0.2, bri: 0.1 })).toEqual({ r: 255, g: 0, b: 97 });
+  expect(xyToHex({ x: 0.1, y: 0.8, bri: 0.1 })).toBe('#00ff00');
+  expect(xyToHex({ x: 0, y: 0, bri: 1 })).toMatch(/^#[0-9a-f]{6}$/);
+});
+
 it('Converts XY to HEX', () => {
   expect(xyToHex({ x: 0.9505, y: 1, bri: 1.089 })).toBe('#ffffff');
   expect(xyToHex({ x: 0.0, y: 0.0, bri: 0 })).toBe('#000000');

@@ -319,10 +319,13 @@ export const xyToRgb = ({ x, y, bri = 255 }: XYColor): RgbColor => {
     return color <= 0.0031308 ? 12.92 * color : 1.055 * Math.pow(color, 1 / 2.4) - 0.055;
   };
 
+  // An XY color can be outside of the RGB gamut, the channels are clamped to 0-255 then.
+  const channel = (color: number) => Math.min(RGB_MAX, Math.max(0, Math.round(RGB_MAX * translate(color))));
+
   return {
-    r: Math.round(255 * translate(red)),
-    g: Math.round(255 * translate(green)),
-    b: Math.round(255 * translate(blue)),
+    r: channel(red),
+    g: channel(green),
+    b: channel(blue),
   };
 };
 
