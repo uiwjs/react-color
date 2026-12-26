@@ -120,6 +120,16 @@ it('Converts RGBA to HEXA', () => {
   expect(rgbaToHexa({ b: 26, g: 2, r: 209 } as any)).toEqual('#d1021a');
 });
 
+it('Rounds the alpha channel of HEXA like CSS does', () => {
+  expect(rgbaToHexa({ r: 0, g: 0, b: 0, a: 0.5 })).toEqual('#00000080');
+  expect(rgbaToHexa({ r: 0, g: 0, b: 0, a: 0.7 })).toEqual('#000000b3');
+  expect(hsvaToHexa({ h: 0, s: 0, v: 100, a: 0.1 })).toEqual('#ffffff1a');
+  for (let alpha = 0; alpha < 256; alpha++) {
+    const hexa = `#336699${alpha.toString(16).padStart(2, '0')}`;
+    expect(rgbaToHexa(hexToRgba(hexa))).toEqual(hexa);
+  }
+});
+
 it('Converts RGB to XY', () => {
   expect(rgbToXY({ r: 255, g: 255, b: 255 })).toMatchObject({ x: 0.9505, y: 1, bri: 1.089 });
   expect(rgbToXY({ r: 0, g: 0, b: 0 })).toMatchObject({ x: 0.0, y: 0.0, bri: 0 });

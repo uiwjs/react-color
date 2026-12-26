@@ -92,7 +92,7 @@ it('Chrome HSLA Input onChange', async () => {
   fireEvent.click(elm as HTMLElement);
   const inputHsla = getByText('A').previousSibling;
   fireEvent.change(inputHsla!, { target: { value: '0.34' } });
-  expect(handleChange).toHaveReturnedWith('#f44e3b56');
+  expect(handleChange).toHaveReturnedWith('#f44e3b57');
 });
 
 it('Chrome HSLA Input "#93BEE699" onChange', async () => {
