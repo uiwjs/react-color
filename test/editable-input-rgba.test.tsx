@@ -200,3 +200,11 @@ it('EditableInputRGBA Input A = 100 onChange', async () => {
     fireEvent.blur(input);
   }
 });
+
+it('EditableInputRGBA Input A shows every whole percent', () => {
+  for (let percent = 0; percent <= 100; percent++) {
+    const { getByText, unmount } = render(<EditableInputRGBA hsva={{ h: 209, s: 36, v: 90, a: percent / 100 }} />);
+    expect(getByText('A').previousSibling).toHaveValue(String(percent));
+    unmount();
+  }
+});
