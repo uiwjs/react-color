@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type * as CSS from 'csstype';
 import {
   validHex,
@@ -52,8 +52,16 @@ const Pointer = ({ style, color, ...props }: React.HTMLAttributes<HTMLDivElement
 
 const Colorful = React.forwardRef<HTMLDivElement, ColorfulProps>((props, ref) => {
   const { prefixCls = 'w-color-colorful', className, onChange, color, style, disableAlpha, ...other } = props;
-  const hsva = (typeof color === 'string' && validHex(color) ? hexToHsva(color) : color || {}) as HsvaColor;
-  const handleChange = (value: HsvaColor) => onChange && onChange(handleColor(value));
+  const [lastHsva, setLastHsva] = useState<HsvaColor | null>(null);
+  let hsva = (typeof color === 'string' && validHex(color) ? hexToHsva(color) : color || {}) as HsvaColor;
+  // A hex has no hue for grays and no saturation for black. Keep the last picked values while `color` is still the same hex.
+  if (typeof color === 'string' && lastHsva && hsvaToHex(lastHsva) === hsvaToHex(hsva)) {
+    hsva = { ...lastHsva, a: hsva.a };
+  }
+  const handleChange = (value: HsvaColor) => {
+    setLastHsva(value);
+    onChange && onChange(handleColor(value));
+  };
   return (
     <div
       ref={ref}
