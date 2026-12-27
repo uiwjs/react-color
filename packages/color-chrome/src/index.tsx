@@ -16,7 +16,7 @@ import Alpha from '@uiw/react-color-alpha';
 import EditableInput from '@uiw/react-color-editable-input';
 import EditableInputRGBA from '@uiw/react-color-editable-input-rgba';
 import EditableInputHSLA from '@uiw/react-color-editable-input-hsla';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Arrow from './Arrow';
 import { EyeDropper, getIsEyeDropperSupported } from './EyeDropper';
 
@@ -67,6 +67,9 @@ const Chrome = React.forwardRef<HTMLDivElement, ChromeProps>((props, ref) => {
     onChange && onChange(handleColor(hsv));
   };
   const [type, setType] = useState(inputType);
+  // There is no `window` on the server, so look for the browser API after mounting.
+  const [isEyeDropperSupported, setIsEyeDropperSupported] = useState(false);
+  useEffect(() => setIsEyeDropperSupported(getIsEyeDropperSupported()), []);
   const handleClick = () => {
     if (type === ChromeInputType.RGBA) {
       setType(ChromeInputType.HSLA);
@@ -126,7 +129,7 @@ const Chrome = React.forwardRef<HTMLDivElement, ChromeProps>((props, ref) => {
           />
           <div style={{ display: 'flex', flexDirection: 'column', width: horizontal ? 230 : 'inherit' }}>
             <div style={{ padding: 15, display: 'flex', alignItems: 'center', gap: 10 }}>
-              {getIsEyeDropperSupported() && showEyeDropper && <EyeDropper onPickColor={handleClickColor} />}
+              {isEyeDropperSupported && showEyeDropper && <EyeDropper onPickColor={handleClickColor} />}
               {showColorPreview && (
                 <Alpha
                   width={28}
