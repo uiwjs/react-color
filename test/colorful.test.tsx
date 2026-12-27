@@ -3,7 +3,7 @@
  */
 import React, { useState } from 'react';
 import TestRenderer from 'react-test-renderer';
-import { screen, render, fireEvent } from '@testing-library/react';
+import { act, screen, render, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import Colorful from '../packages/color-colorful/src';
 
@@ -128,4 +128,42 @@ it('Colorful color === undefined & onChange', async () => {
   } = render(<MyComponent />);
   const elm = firstChild?.firstChild?.nextSibling?.nextSibling?.firstChild?.nextSibling;
   fireEvent.mouseDown(elm!, { pageX: 1, pageY: 12 });
+});
+
+describe('Colorful with a hex color', () => {
+  const setup = (initial: string) => {
+    let setColor!: (hex: string) => void;
+    const MyComponent = () => {
+      const [hex, setHex] = useState(initial);
+      setColor = setHex;
+      return <Colorful color={hex} onChange={(color) => setHex(color.hex)} />;
+    };
+    const { container } = render(<MyComponent />);
+    const pick = (selector: string, pageX: number, pageY: number) => {
+      const elm = container.querySelector(selector)!;
+      elm.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 }) as DOMRect;
+      const event = new MouseEvent('mousedown', { bubbles: true });
+      Object.defineProperties(event, { pageX: { value: pageX }, pageY: { value: pageY } });
+      fireEvent(elm, event);
+    };
+    const left = (selector: string) => (container.querySelector(selector)!.firstChild as HTMLElement).style.left;
+    return { pick, left, setColor: (hex: string) => act(() => setColor(hex)) };
+  };
+  const hue = '.w-color-hue .w-color-interactive';
+  const saturation = '.w-color-saturation';
+
+  it('moves the hue slider of a gray', () => {
+    const { pick, left, setColor } = setup('#ffffff');
+    pick(hue, 50, 5);
+    expect(left(hue)).toEqual('50%');
+    setColor('#808080');
+    expect(left(hue)).toEqual('0%');
+  });
+
+  it('keeps the hue and the saturation of black', () => {
+    const { pick, left } = setup('#00ffff');
+    pick(saturation, 60, 100);
+    expect(left(hue)).toEqual('50%');
+    expect(left(saturation)).toEqual('60%');
+  });
 });
