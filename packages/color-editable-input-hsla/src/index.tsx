@@ -63,6 +63,8 @@ const EditableInputHSLA = React.forwardRef<HTMLDivElement, EditableInputHSLAProp
       rProps={{
         label: 'H',
         value: Math.round(hsla.h),
+        // The R input caps its value at 255 on blur, a hue goes up to 360.
+        onBlur: undefined,
         ...hProps,
         onChange: (evn, val) => handleChange(val, 'h', evn),
       }}

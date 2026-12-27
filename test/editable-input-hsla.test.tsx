@@ -131,3 +131,12 @@ it('EditableInputHSLA Input A < 0 onChange', async () => {
   fireEvent.change(input!, { target: { value: '-12' } });
   expect(handleChange).toHaveReturnedWith('#000000');
 });
+
+it('EditableInputHSLA Input H keeps a hue above 255 on blur', () => {
+  const { getByText } = render(<EditableInputHSLA hsva={{ h: 300, s: 36, v: 90, a: 1 }} />);
+  const input = getByText('H').previousSibling;
+  expect(input).toHaveValue('300');
+  fireEvent.focus(input!);
+  fireEvent.blur(input!);
+  expect(input).toHaveValue('300');
+});
