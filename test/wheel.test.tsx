@@ -181,3 +181,21 @@ it('mod', () => {
   expect(mod(-33, 5)).toEqual(2);
   expect(mod(-13, 64)).toEqual(51);
 });
+
+it('Wheel oval should pick the color under the pointer', () => {
+  const pick = (oval: string | undefined, pageX: number, pageY: number) => {
+    const handleChange = jest.fn();
+    const { container, unmount } = render(<Wheel oval={oval} color="#ff0000" onChange={handleChange} />);
+    fireEvent(container.firstChild!, new FakeMouseEvent('mousedown', { pageX, pageY }));
+    unmount();
+    const { h, s } = handleChange.mock.calls[0][0].hsva;
+    return { h, s };
+  };
+  // The 200x200 wheel is drawn as 200x100 with `x` and as 100x200 with `y`.
+  expect(pick('x', 100, 50)).toEqual(pick(undefined, 100, 100));
+  expect(pick('x', 100, 100)).toEqual(pick(undefined, 100, 200));
+  expect(pick('X', 150, 25)).toEqual(pick(undefined, 150, 50));
+  expect(pick('y', 50, 100)).toEqual(pick(undefined, 100, 100));
+  expect(pick('y', 100, 100)).toEqual(pick(undefined, 200, 100));
+  expect(pick('Y', 25, 150)).toEqual(pick(undefined, 50, 150));
+});

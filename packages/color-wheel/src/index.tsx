@@ -50,7 +50,10 @@ const Wheel = React.forwardRef<HTMLDivElement, WheelProps>((props, ref) => {
     color: hex,
   };
   const handleChange = (interaction: Interaction, event: MouseEvent | TouchEvent) => {
-    const result = getWheelValueFromInput(wheelProps, interaction.x, interaction.y);
+    // `oval` scales the wheel to half of its size along one axis, undo that for the pointer position.
+    const x = oval === 'y' || oval === 'Y' ? interaction.x * 2 : interaction.x;
+    const y = oval === 'x' || oval === 'X' ? interaction.y * 2 : interaction.y;
+    const result = getWheelValueFromInput(wheelProps, x, y);
     const handleHsva = {
       h: result.h,
       s: result.s,
