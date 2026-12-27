@@ -255,3 +255,26 @@ it('does not emit a partial alpha byte as a hex color', () => {
   fireEvent.change(input, { target: { value: 'aabbccdd' } });
   expect(onChange).toHaveBeenCalledWith(expect.anything(), 'aabbccdd');
 });
+
+it('EditableInput keeps the typed text when onFocus is set', () => {
+  const handleFocus = jest.fn();
+  function MyComponent() {
+    const [hex, setHex] = useState('#000000');
+    return (
+      <EditableInput
+        label="Hex"
+        value={hex}
+        onFocus={handleFocus}
+        onChange={(_, value) => setHex(hsvaToHex(hexToHsva(`#${value}`)))}
+      />
+    );
+  }
+  render(<MyComponent />);
+  const input = screen.getByLabelText('Hex');
+  fireEvent.focus(input);
+  expect(handleFocus).toHaveBeenCalledTimes(1);
+  fireEvent.change(input, { target: { value: 'abc' } });
+  expect(input).toHaveValue('abc');
+  fireEvent.blur(input);
+  expect(input).toHaveValue('#aabbcc');
+});

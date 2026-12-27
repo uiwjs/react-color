@@ -28,6 +28,7 @@ const EditableInput = React.forwardRef<HTMLInputElement, EditableInputProps>((pr
     inputStyle,
     onChange,
     onBlur,
+    onFocus,
     renderInput,
     ...other
   } = props;
@@ -59,6 +60,10 @@ const EditableInput = React.forwardRef<HTMLInputElement, EditableInputProps>((pr
     isFocus.current = false;
     setValue(props.value);
     onBlur && onBlur(evn);
+  }
+  function handleFocus(evn: React.FocusEvent<HTMLInputElement>) {
+    isFocus.current = true;
+    onFocus && onFocus(evn);
   }
   const placementStyle: CSS.Properties<string | number> = {};
   if (placement === 'bottom') {
@@ -103,7 +108,7 @@ const EditableInput = React.forwardRef<HTMLInputElement, EditableInputProps>((pr
     onChange: handleChange,
     onBlur: handleBlur,
     autoComplete: 'off',
-    onFocus: () => (isFocus.current = true),
+    onFocus: handleFocus,
     ...other,
     id: inputId,
     style: editableStyle,
