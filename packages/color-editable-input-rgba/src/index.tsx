@@ -114,7 +114,7 @@ const EditableInputRGBA = React.forwardRef<HTMLDivElement, EditableInputRGBAProp
       {aProps && (
         <EditableInput
           label="A"
-          value={parseInt(String(roundedAlpha * 100), 10)}
+          value={Math.round(roundedAlpha * 100)}
           onBlur={handleAlphaBlur}
           placement={placement}
           onChange={(evn, val) => handleChange(val, 'a', evn)}
