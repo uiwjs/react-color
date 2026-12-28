@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { type HsvaColor, hexToHsva, color as handleColor, type ColorResult } from '@uiw/color-convert';
+import { type HsvaColor, hexToHsva, color as handleColor, type ColorResult, equalHex, validHex } from '@uiw/color-convert';
 import type * as CSS from 'csstype';
 
 export type SwatchPresetColor = { color: string; title?: string } | string;
@@ -77,7 +77,11 @@ const Swatch = React.forwardRef<HTMLDivElement, SwatchProps>((props, ref) => {
             title = item.title || item.color;
             background = item.color;
           }
-          const checked = color && color.toLocaleLowerCase() === background.toLocaleLowerCase();
+          const checked =
+            color &&
+            (validHex(color) && validHex(background)
+              ? equalHex(color, background)
+              : color.toLocaleLowerCase() === background.toLocaleLowerCase());
           const render =
             rectRender &&
             rectRender({

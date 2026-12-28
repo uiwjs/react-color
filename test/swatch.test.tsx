@@ -209,3 +209,24 @@ it('Swatch rectRender props', async () => {
   const elmbefore = getByTitle('before');
   expect(elmbefore).toHaveAttribute('title', 'before');
 });
+
+it('Swatch checks the same color in the short and the long hex form', () => {
+  const checkedColors = (colors: string[], color: string) => {
+    const checked: string[] = [];
+    const { unmount } = render(
+      <Swatch
+        colors={colors}
+        color={color}
+        rectRender={(props) => {
+          if (props.checked) checked.push(props.color);
+          return <div />;
+        }}
+      />,
+    );
+    unmount();
+    return checked;
+  };
+  expect(checkedColors(['#fff', '#F00'], '#ffffff')).toEqual(['#fff']);
+  expect(checkedColors(['#FFFFFF', '#FF0000'], '#f00')).toEqual(['#FF0000']);
+  expect(checkedColors(['#fff', 'red'], 'red')).toEqual(['red']);
+});
