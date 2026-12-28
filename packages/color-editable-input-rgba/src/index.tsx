@@ -27,7 +27,7 @@ const EditableInputRGBA = React.forwardRef<HTMLDivElement, EditableInputRGBAProp
     onChange,
     ...other
   } = props;
-  const rgba = (hsva ? hsvaToRgba(hsva) : {}) as RgbaColor;
+  const rgba = (hsva ? hsvaToRgba(hsva) : { r: 0, g: 0, b: 0 }) as RgbaColor;
   function handleBlur(evn: React.FocusEvent<HTMLInputElement>) {
     const value = Number(evn.target.value);
     if (value && value > 255) {

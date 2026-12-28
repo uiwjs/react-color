@@ -236,3 +236,10 @@ it('EyeDropper does nothing without the browser API or a color callback', async 
   });
   expect(open).toHaveBeenCalledTimes(1);
 });
+
+it('Chrome without a color reports the typed RGB value', () => {
+  const handleChange = jest.fn();
+  const { getByLabelText } = render(<Chrome onChange={handleChange} />);
+  fireEvent.change(getByLabelText('R'), { target: { value: '200' } });
+  expect(handleChange.mock.calls[0][0]).toMatchObject({ hex: '#c80000', rgb: { r: 200, g: 0, b: 0 } });
+});
