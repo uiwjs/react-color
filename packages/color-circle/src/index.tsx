@@ -17,7 +17,7 @@ const Circle = React.forwardRef<HTMLDivElement, CircleProps>((props, ref) => {
     colors = [],
     rectProps = {},
     pointProps = {},
-    style = {},
+    style,
     onChange,
     ...other
   } = props;
@@ -25,29 +25,24 @@ const Circle = React.forwardRef<HTMLDivElement, CircleProps>((props, ref) => {
   const hex = color ? hsvaToHex(hsva) : '';
   const cls = [prefixCls, className].filter(Boolean).join(' ');
   const clsPoint = [`${prefixCls}-point`, pointProps?.className].filter(Boolean).join(' ');
-  pointProps.style = pointProps.style || {};
-  pointProps.style.borderRadius = pointProps.style?.borderRadius || '50%';
-  pointProps.style.width = pointProps.style?.width || 26;
-  pointProps.style.height = pointProps.style?.height || 26;
-  pointProps.style.marginRight = pointProps.style?.marginRight || 0;
-  pointProps.style.marginBottom = pointProps.style?.marginBottom || 0;
-  style.gap = style.gap || 10;
+  const pointStyle = {
+    ...pointProps.style,
+    borderRadius: pointProps.style?.borderRadius ?? '50%',
+    width: pointProps.style?.width ?? 26,
+    height: pointProps.style?.height ?? 26,
+    marginRight: pointProps.style?.marginRight ?? 0,
+    marginBottom: pointProps.style?.marginBottom ?? 0,
+  };
   return (
     <Swatch
       ref={ref}
       colors={colors}
       color={hex}
-      style={style}
+      style={{ ...style, gap: style?.gap ?? 10 }}
       {...other}
       className={cls}
       rectRender={({ ...props }) => (
-        <Point
-          {...props}
-          {...pointProps}
-          style={{ ...props.style, ...pointProps.style }}
-          className={clsPoint}
-          rectProps={rectProps}
-        />
+        <Point {...props} {...pointProps} style={{ ...props.style, ...pointStyle }} className={clsPoint} rectProps={rectProps} />
       )}
       onChange={(hsvColor) => {
         onChange && onChange(handleColor(hsvColor));

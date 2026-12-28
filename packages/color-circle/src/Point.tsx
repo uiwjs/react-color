@@ -25,7 +25,7 @@ export default function Point({ style, className, title, checked, color, onClick
     boxSizing: 'border-box',
     transition: 'height 100ms ease 0s, width 100ms ease 0s',
     ...rectProps!.style,
-    borderRadius: rectProps?.style?.borderRadius || '50%',
+    borderRadius: rectProps?.style?.borderRadius ?? '50%',
     height: checked ? height : 0,
     width: checked ? width : 0,
   } as CSS.Properties<string | number>;
