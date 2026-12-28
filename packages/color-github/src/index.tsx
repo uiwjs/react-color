@@ -61,6 +61,7 @@ const Github = React.forwardRef<HTMLDivElement, GithubProps>((props, ref) => {
     rectProps = {},
     onChange,
     rectRender,
+    addonBefore,
     ...other
   } = props;
   const hsva = (typeof color === 'string' && validHex(color) ? hexToHsva(color) : color) as HsvaColor;
@@ -206,6 +207,7 @@ const Github = React.forwardRef<HTMLDivElement, GithubProps>((props, ref) => {
               <div style={arrStyl} />
             </Fragment>
           )}
+          {addonBefore}
         </Fragment>
       }
     />
