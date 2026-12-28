@@ -150,6 +150,20 @@ it('Chrome hue slider moves with a grayscale hex color', async () => {
   expect(after).not.toEqual('0%');
 });
 
+it('Chrome keeps the saturation of black with a hex color', () => {
+  const Wrapper = () => {
+    const [hex, setHex] = React.useState('#00ffff');
+    return <Chrome color={hex} onChange={(color) => setHex(color.hex)} />;
+  };
+  const { container } = render(<Wrapper />);
+  const elm = container.querySelector('.w-color-saturation') as HTMLElement;
+  elm.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 }) as DOMRect;
+  fireEvent(elm, new FakeMouseEvent('mousedown', { pageX: 60, pageY: 100 }));
+  const pointer = elm.firstChild as HTMLElement;
+  expect(pointer.style.top).toEqual('100%');
+  expect(pointer.style.left).toEqual('60%');
+});
+
 it('Chrome ALPHA MouseClick onChange', async () => {
   const handleChange = jest.fn((color) => color.hexa);
   const { container } = render(<Chrome color="#93BEE699" onChange={handleChange} />);
