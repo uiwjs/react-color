@@ -135,3 +135,26 @@ it('Circle mouseOut', async () => {
   fireEvent.click(elm);
   expect(handleChange).toHaveReturnedWith('#f44e3b');
 });
+
+it('Circle does not change the style objects of the caller', () => {
+  const style = Object.freeze({ padding: 5 });
+  const pointProps = Object.freeze({ style: Object.freeze({ width: 30 }) });
+  const { container, getByTitle } = render(<Circle colors={['#F44E3B']} style={style} pointProps={pointProps} />);
+  expect(container.firstChild).toHaveStyle({ padding: '5px', gap: '10px' });
+  expect(getByTitle('#F44E3B')).toHaveStyle({ width: '30px', height: '26px', borderRadius: '50%' });
+});
+
+it('Circle accepts 0 for the gap and the border radius', () => {
+  const { container, getByTitle } = render(
+    <Circle
+      colors={['#F44E3B']}
+      style={{ gap: 0 }}
+      pointProps={{ style: { borderRadius: 0 } }}
+      rectProps={{ style: { borderRadius: 0 } }}
+    />,
+  );
+  const point = getByTitle('#F44E3B');
+  expect((container.firstChild as HTMLElement).style.gap).toEqual('0');
+  expect(point.style.borderRadius).toEqual('0');
+  expect((point.firstChild as HTMLElement).style.borderRadius).toEqual('0');
+});
