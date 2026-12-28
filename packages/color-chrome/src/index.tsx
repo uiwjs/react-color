@@ -59,9 +59,10 @@ const Chrome = React.forwardRef<HTMLDivElement, ChromeProps>((props, ref) => {
   // A grayscale hex has no hue. Keep the last hue picked in this component
   // while the controlled color still resolves to the same hex, so the hue
   // slider can move before saturation is raised. See #185.
+  // Keep the saturation too, a black hex has none.
   const [lastHsva, setLastHsva] = useState<HsvaColor | null>(null);
   const hsva =
-    lastHsva && hsvaToHex(lastHsva) === hsvaToHex(propHsva) ? { ...propHsva, h: lastHsva.h } : propHsva;
+    lastHsva && hsvaToHex(lastHsva) === hsvaToHex(propHsva) ? { ...propHsva, h: lastHsva.h, s: lastHsva.s } : propHsva;
   const handleChange = (hsv: HsvaColor) => {
     setLastHsva(hsv);
     onChange && onChange(handleColor(hsv));
