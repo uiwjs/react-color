@@ -54,7 +54,7 @@ const Chrome = React.forwardRef<HTMLDivElement, ChromeProps>((props, ref) => {
     ...other
   } = props;
   const propHsva = (
-    typeof color === 'string' && validHex(color) ? hexToHsva(color) : color || { h: 0, s: 0, l: 0, a: 0 }
+    typeof color === 'string' && validHex(color) ? hexToHsva(color) : color || { h: 0, s: 0, v: 0, a: 0 }
   ) as HsvaColor;
   // A grayscale hex has no hue. Keep the last hue picked in this component
   // while the controlled color still resolves to the same hex, so the hue

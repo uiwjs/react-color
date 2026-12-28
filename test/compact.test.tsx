@@ -122,3 +122,10 @@ it('Compact hex input has an accessible name', async () => {
   expect(input).toBeInTheDocument();
   expect(input).toHaveValue('D9E3F0');
 });
+
+it('Compact without a color reports the typed RGB value', () => {
+  const handleChange = jest.fn();
+  render(<Compact onChange={handleChange} />);
+  fireEvent.change(screen.getByLabelText('R'), { target: { value: '200' } });
+  expect(handleChange.mock.calls[0][0]).toMatchObject({ hex: '#c80000', rgb: { r: 200, g: 0, b: 0 } });
+});
