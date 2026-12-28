@@ -123,3 +123,12 @@ it('Material B = 8888 onChange', async () => {
   fireEvent.change(input!, { target: { value: '8888' } });
   expect(handleChange).toHaveReturnedWith('#93beff');
 });
+
+it('Material hex blur without an edit does not call onChange', async () => {
+  const handleChange = jest.fn();
+  render(<Material color={{ h: 200, s: 40, v: 40, a: 0.5 }} onChange={handleChange} />);
+  const input = screen.getByText('Hex').previousSibling;
+  fireEvent.focus(input!);
+  fireEvent.blur(input!);
+  expect(handleChange).not.toHaveBeenCalled();
+});
