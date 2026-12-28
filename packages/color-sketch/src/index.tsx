@@ -76,7 +76,9 @@ const Sketch = React.forwardRef<HTMLDivElement, SketchProps>((props, ref) => {
   const [hsva, setHsva] = useState({ h: 209, s: 36, v: 90, a: 1 });
   useEffect(() => {
     if (typeof color === 'string' && validHex(color)) {
-      setHsva(hexToHsva(color));
+      const newHsva = hexToHsva(color);
+      // A hex has no hue for grays and no saturation for black. Keep the last picked values while `color` is still the same hex.
+      setHsva((last) => (hsvaToHex(last) === hsvaToHex(newHsva) ? { ...last, a: newHsva.a } : newHsva));
     }
     if (typeof color === 'object') {
       setHsva(color);
