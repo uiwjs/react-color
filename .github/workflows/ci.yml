@@ -11,8 +11,8 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
@@ -78,11 +78,10 @@ jobs:
       - name: Generate Changelog
         id: changelog
         uses: jaywcjlove/changelog-generator@main
-        if: steps.create_tag.outputs.successful
         with:
-          head-ref: ${{steps.create_tag.outputs.version}}
+          token: ${{ secrets.GITHUB_TOKEN }}
           filter-author: (jaywcjlove|小弟调调™|dependabot\[bot\]|Renovate Bot)
-          filter: '[R|r]elease[d]\s+[v|V]\d(\.\d+){0,2}'
+          filter: (^[\s]+?[R|r]elease)|(^[R|r]elease)
 
       - name: Create Release
         uses: ncipollo/release-action@v1
