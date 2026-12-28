@@ -209,3 +209,18 @@ it('Interactive respects a custom tabIndex', () => {
   rerender(<Interactive title="tab-index" />);
   expect(getByTitle('tab-index').getAttribute('tabindex')).toEqual('0');
 });
+
+it('Interactive stops dragging when the touch is cancelled', () => {
+  const handleMove = jest.fn();
+  const { getByTitle } = render(<Interactive title="cancel" onMove={handleMove} />);
+  const elm = getByTitle('cancel');
+  fireEvent(elm, new FakeTouchEvent('touchstart', { pageX: 10, pageY: 10 }));
+  fireEvent(elm, new FakeTouchEvent('touchmove', { pageX: 20, pageY: 10 }));
+  expect(handleMove).toHaveBeenCalledTimes(1);
+  fireEvent.touchCancel(elm);
+
+  // The next touch starts somewhere else on the page.
+  fireEvent(document.body, new FakeTouchEvent('touchstart', { pageX: 10, pageY: 300 }));
+  fireEvent(document.body, new FakeTouchEvent('touchmove', { pageX: 10, pageY: 200 }));
+  expect(handleMove).toHaveBeenCalledTimes(1);
+});

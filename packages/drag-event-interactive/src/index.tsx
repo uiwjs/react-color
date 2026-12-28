@@ -46,11 +46,13 @@ const Interactive = React.forwardRef<HTMLDivElement, InteractiveProps>((props, r
       if (state) {
         window.addEventListener(hasTouched.current ? 'touchmove' : 'mousemove', handleMove);
         window.addEventListener(hasTouched.current ? 'touchend' : 'mouseup', handleMoveEnd);
+        window.addEventListener('touchcancel', handleMoveEnd);
       } else {
         window.removeEventListener('mousemove', handleMove);
         window.removeEventListener('mouseup', handleMoveEnd);
         window.removeEventListener('touchmove', handleMove);
         window.removeEventListener('touchend', handleMoveEnd);
+        window.removeEventListener('touchcancel', handleMoveEnd);
       }
     },
     [handleMove, handleMoveEnd],
