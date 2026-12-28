@@ -333,3 +333,9 @@ it('Github GithubPlacement.BottomRight', async () => {
     });
   }
 });
+
+it('Github renders addonBefore and addonAfter', () => {
+  const { getByTitle } = render(<Github addonBefore={<div title="before" />} addonAfter={<div title="after" />} />);
+  expect(getByTitle('before')).toBeInTheDocument();
+  expect(getByTitle('after')).toBeInTheDocument();
+});
