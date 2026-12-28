@@ -322,3 +322,21 @@ it('Sketch Alpha mouseDown Click', async () => {
   fireEvent.mouseDown(elm, { clientX: 0, clientY: 10 });
   expect(handleChange).toHaveReturnedWith('#ca1d32');
 });
+
+it('Sketch keeps the hue and the saturation of black with a hex color', () => {
+  const MyComponent = () => {
+    const [hex, setHex] = useState('#00ffff');
+    return <Sketch color={hex} onChange={(color) => setHex(color.hex)} />;
+  };
+  const { container } = render(<MyComponent />);
+  const saturation = container.querySelector('.w-color-saturation') as HTMLElement;
+  const hue = container.querySelector('.w-color-hue .w-color-interactive') as HTMLElement;
+  const left = (elm: HTMLElement) => (elm.firstChild as HTMLElement).style.left;
+  saturation.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 }) as DOMRect;
+  const event = new MouseEvent('mousedown', { bubbles: true });
+  Object.defineProperties(event, { pageX: { value: 60 }, pageY: { value: 100 } });
+  fireEvent(saturation, event);
+  expect(screen.getByLabelText('Hex')).toHaveValue('000000');
+  expect(left(hue)).toEqual('50%');
+  expect(left(saturation)).toEqual('60%');
+});
