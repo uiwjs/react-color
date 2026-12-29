@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { HsvaColor, hsvaToHslaString } from '@uiw/color-convert';
 import Interactive, { type Interaction } from '@uiw/react-drag-event-interactive';
 import { Pointer, type PointerProps } from './Pointer';
@@ -56,6 +56,8 @@ const Alpha = React.forwardRef<HTMLDivElement, AlphaProps>((props, ref) => {
     ...other
   } = props;
 
+  const interactiveRef = useRef<HTMLDivElement>(null);
+
   const offsetToAlpha = useCallback(
     (offset: Interaction) => {
       const value = direction === 'horizontal' ? offset.left : offset.top;
@@ -80,6 +82,8 @@ const Alpha = React.forwardRef<HTMLDivElement, AlphaProps>((props, ref) => {
   const handleChange = (offset: Interaction) => {
     const alpha = offsetToAlpha(offset);
     onChange && onChange({ ...hsva, a: alpha }, offset);
+    // Keep the focus after a drag that starts on the pointer or ends outside, like `Saturation`
+    interactiveRef.current?.focus();
   };
 
   const colorTo = hsvaToHslaString(Object.assign({}, hsva, { a: 1 }));
@@ -188,6 +192,7 @@ const Alpha = React.forwardRef<HTMLDivElement, AlphaProps>((props, ref) => {
       />
       <Interactive
         {...innerProps}
+        ref={interactiveRef}
         tabIndex={innerProps.tabIndex ?? tabIndex}
         style={{
           ...innerProps.style,
