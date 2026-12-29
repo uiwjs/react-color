@@ -414,6 +414,22 @@ it('Alpha focuses the clicked target', () => {
   expect(elm).toHaveFocus();
 });
 
+it('Alpha keeps the focus after a drag', () => {
+  const { container } = render(<Alpha innerProps={{ title: 'alpha-drag' }} hsva={{ h: 0, s: 0, v: 68, a: 1 }} />);
+  const elm = screen.getByTitle('alpha-drag');
+  const pointer = container.querySelector('.w-color-alpha-fill')!;
+  // The drag starts on the pointer, a click on it does not move the focus to the slider.
+  fireEvent(pointer, new FakeMouseEvent('mousedown'));
+  fireEvent.mouseUp(pointer);
+  fireEvent.click(pointer);
+  expect(elm).toHaveFocus();
+
+  // The button is released outside of the slider, so there is no click.
+  fireEvent(elm, new FakeMouseEvent('mousedown'));
+  fireEvent.mouseUp(document.body);
+  expect(elm).toHaveFocus();
+});
+
 it('Alpha renders a custom pointer and falls back when pointer is not a function', () => {
   const hsva = { h: 1, s: 2, v: 3, a: 0.25 };
   const { rerender } = render(
