@@ -208,3 +208,18 @@ it('EditableInputRGBA Input A shows every whole percent', () => {
     unmount();
   }
 });
+
+it('EditableInputRGBA does not change the color while an input is empty', () => {
+  const handleChange = jest.fn();
+  const { getByLabelText } = render(<EditableInputRGBA hsva={{ h: 0, s: 100, v: 100, a: 1 }} onChange={handleChange} />);
+  const input = getByLabelText('R');
+  fireEvent.focus(input);
+  fireEvent.change(input, { target: { value: '' } });
+  expect(handleChange).not.toHaveBeenCalled();
+  expect(input).toHaveValue('');
+  fireEvent.change(input, { target: { value: '0' } });
+  expect(handleChange).toHaveBeenCalledTimes(1);
+  expect(handleChange.mock.calls[0][0].hex).toBe('#000000');
+  fireEvent.blur(input);
+  expect(input).toHaveValue('255');
+});
