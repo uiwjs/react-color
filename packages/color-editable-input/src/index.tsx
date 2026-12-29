@@ -3,7 +3,11 @@ import type * as CSS from 'csstype';
 import { useRef, useEffect, useState } from 'react';
 
 const validHex = (hex: string): boolean => /^#?(?:[a-f0-9]{3,4}|[a-f0-9]{6}|[a-f0-9]{8})$/i.test(hex);
-const getNumberValue = (value: string) => Number(String(value).replace(/%/g, ''));
+const getNumberValue = (value: string) => {
+  const number = String(value).replace(/%/g, '').trim();
+  // `Number('')` is 0, but an empty input has no value yet
+  return number ? Number(number) : NaN;
+};
 
 export interface EditableInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
   prefixCls?: string;
