@@ -167,3 +167,14 @@ describe('Colorful with a hex color', () => {
     expect(left(saturation)).toEqual('60%');
   });
 });
+
+it('Colorful reports a valid color when `color` is not set', () => {
+  const handleChange = jest.fn();
+  const { container } = render(<Colorful onChange={handleChange} />);
+  const saturation = container.querySelector('.w-color-saturation') as HTMLDivElement;
+  saturation.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 }) as DOMRect;
+  const event = new MouseEvent('mousedown', { bubbles: true, buttons: 1 });
+  Object.assign(event, { pageX: 50, pageY: 50 });
+  fireEvent(saturation, event);
+  expect(handleChange.mock.calls[0][0]).toMatchObject({ hex: '#804040', rgba: { r: 128, g: 64, b: 64, a: 1 } });
+});
