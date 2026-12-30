@@ -5,7 +5,7 @@ import React from 'react';
 import TestRenderer from 'react-test-renderer';
 import { render, fireEvent, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import Chrome from '../packages/color-chrome/src';
+import Chrome, { ChromeInputType } from '../packages/color-chrome/src';
 import { EyeDropper } from '../packages/color-chrome/src/EyeDropper';
 
 afterEach(() => {
@@ -256,4 +256,15 @@ it('Chrome without a color reports the typed RGB value', () => {
   const { getByLabelText } = render(<Chrome onChange={handleChange} />);
   fireEvent.change(getByLabelText('R'), { target: { value: '200' } });
   expect(handleChange.mock.calls[0][0]).toMatchObject({ hex: '#c80000', rgb: { r: 200, g: 0, b: 0 } });
+});
+
+it('Chrome shows the alpha of a transparent color in the HEX input', () => {
+  const { getByLabelText, rerender } = render(<Chrome color="#FF000000" inputType={ChromeInputType.HEXA} />);
+  expect(getByLabelText('HEX')).toHaveValue('#FF000000');
+  rerender(<Chrome color={{ h: 0, s: 100, v: 100, a: 0.5 }} inputType={ChromeInputType.HEXA} />);
+  expect(getByLabelText('HEX')).toHaveValue('#FF000080');
+  rerender(<Chrome color="#FF0000" inputType={ChromeInputType.HEXA} />);
+  expect(getByLabelText('HEX')).toHaveValue('#FF0000');
+  rerender(<Chrome inputType={ChromeInputType.HEXA} />);
+  expect(getByLabelText('HEX')).toHaveValue('#000000');
 });
