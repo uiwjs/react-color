@@ -236,6 +236,15 @@ it('Chrome eyedropper picks a color and ignores open failures', async () => {
   expect(hidden.container.querySelector('svg[viewBox="0 0 512 512"]')).toBeNull();
 });
 
+it('Chrome shows a new hue of a white HSVA color', () => {
+  const { container, rerender } = render(<Chrome color={{ h: 0, s: 0, v: 100, a: 1 }} />);
+  const hue = container.querySelector('.w-color-hue .w-color-interactive') as HTMLElement;
+  fireEvent.keyDown(hue, { key: 'ArrowRight' });
+  rerender(<Chrome color={{ h: 60, s: 0, v: 100, a: 1 }} />);
+  const pointer = container.querySelector('.w-color-hue .w-color-alpha-pointer') as HTMLElement;
+  expect(parseFloat(pointer.style.left)).toBeCloseTo((60 / 360) * 100);
+});
+
 it('EyeDropper does nothing without the browser API or a color callback', async () => {
   const unsupported = render(<EyeDropper onPickColor={jest.fn()} />);
   fireEvent.click(unsupported.container.querySelector('svg') as SVGElement);
