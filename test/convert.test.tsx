@@ -15,7 +15,7 @@ import { hsvaToRgba, rgbaToHsva, RgbaColor } from '../packages/color-convert/src
 // RGBA string
 import { hsvaToRgbaString, rgbaStringToHsva } from '../packages/color-convert/src';
 // RGB
-import { rgbaToRgb, rgbaToHex, rgbaToHexa, rgbToXY } from '../packages/color-convert/src';
+import { rgbaToRgb, rgbaToHex, rgbaToHexa, rgbToHex, rgbToXY } from '../packages/color-convert/src';
 // RGB string
 import { hsvaToRgbString, rgbStringToHsva } from '../packages/color-convert/src';
 // HSVA String
@@ -517,4 +517,13 @@ it('Converts color => hexToRgba expands the 4-digit #RGBA shorthand', () => {
   expect(hexToRgba('#f008')).toEqual({ r: 255, g: 0, b: 0, a: 0x88 / 255 });
   expect(hexToRgba('f008')).toEqual({ r: 255, g: 0, b: 0, a: 0x88 / 255 });
   expect(hexToRgba('#fff')).toEqual({ r: 255, g: 255, b: 255, a: 1 });
+});
+
+it('Clamps values that are out of range in HEX and HEXA', () => {
+  expect(rgbToHex({ r: 300, g: 0, b: 0 })).toBe('#ff0000');
+  expect(rgbToHex({ r: 0, g: 256, b: -1 })).toBe('#00ff00');
+  expect(hsvaToHex(rgbaStringToHsva('rgb(300, 0, 0)'))).toBe('#ff0000');
+  expect(rgbaToHexa({ r: 255, g: 0, b: 0, a: 1.5 })).toBe('#ff0000ff');
+  expect(rgbaToHexa({ r: 255, g: 0, b: 0, a: -1 })).toBe('#ff000000');
+  expect(hsvaToHexa(rgbaStringToHsva('rgba(255, 0, 0, 150%)'))).toBe('#ff0000ff');
 });
