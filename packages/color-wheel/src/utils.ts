@@ -60,7 +60,8 @@ export function getHandleRange({ width = 0 }: Partial<WheelProps>) {
  * Translate an angle according to wheelAngle and wheelDirection
  */
 export function translateWheelAngle(props: Partial<WheelProps>, angle: number, invert?: boolean) {
-  const wheelAngle = props.angle || 0;
+  // The gradient turns counterclockwise as `angle` grows
+  const wheelAngle = -(props.angle || 0);
   const direction = props.direction;
   // inverted and clockwisee
   if (invert && direction === 'clockwise') angle = wheelAngle + angle;
