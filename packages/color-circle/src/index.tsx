@@ -19,6 +19,7 @@ const Circle = React.forwardRef<HTMLDivElement, CircleProps>((props, ref) => {
     pointProps = {},
     style,
     onChange,
+    rectRender,
     ...other
   } = props;
   const hsva = (typeof color === 'string' && validHex(color) ? hexToHsva(color) : color || {}) as HsvaColor;
@@ -41,9 +42,19 @@ const Circle = React.forwardRef<HTMLDivElement, CircleProps>((props, ref) => {
       style={{ ...style, gap: style?.gap ?? 10 }}
       {...other}
       className={cls}
-      rectRender={({ ...props }) => (
-        <Point {...props} {...pointProps} style={{ ...props.style, ...pointStyle }} className={clsPoint} rectProps={rectProps} />
-      )}
+      rectRender={({ ...props }) => {
+        const handle = rectRender && rectRender({ ...props });
+        if (handle) return handle;
+        return (
+          <Point
+            {...props}
+            {...pointProps}
+            style={{ ...props.style, ...pointStyle }}
+            className={clsPoint}
+            rectProps={rectProps}
+          />
+        );
+      }}
       onChange={(hsvColor) => {
         onChange && onChange(handleColor(hsvColor));
       }}
