@@ -202,13 +202,16 @@ export const rgbaToHex = ({ r, g, b }: RgbaColor): string => {
   return rgbToHex({ r, g, b });
 };
 
+/** CSS allows values that are out of range, they count as the nearest valid one */
+const clamp = (value: number, max: number) => Math.min(max, Math.max(0, value));
+
 export const rgbToHex = ({ r, g, b }: RgbColor): string => {
-  const bin = (r << 16) | (g << 8) | b;
+  const bin = (clamp(r, RGB_MAX) << 16) | (clamp(g, RGB_MAX) << 8) | clamp(b, RGB_MAX);
   return `#${((h) => new Array(7 - h.length).join('0') + h)(bin.toString(16))}`;
 };
 
 export const rgbaToHexa = ({ r, g, b, a }: RgbaColor): string => {
-  const alpha = typeof a === 'number' && (Math.round(a * 255) | (1 << 8)).toString(16).slice(1);
+  const alpha = typeof a === 'number' && (Math.round(clamp(a, 1) * 255) | (1 << 8)).toString(16).slice(1);
   return `${rgbToHex({ r, g, b })}${alpha ? alpha : ''}`;
 };
 export type HexColor = `#${string}`;
