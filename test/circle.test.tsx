@@ -158,3 +158,18 @@ it('Circle accepts 0 for the gap and the border radius', () => {
   expect(point.style.borderRadius).toEqual('0');
   expect((point.firstChild as HTMLElement).style.borderRadius).toEqual('0');
 });
+
+it('Circle rectRender', () => {
+  const handleChange = jest.fn();
+  const { getByText, getByTitle } = render(
+    <Circle
+      colors={['#F44E3B', '#FE9200']}
+      onChange={handleChange}
+      rectRender={({ color, onClick }) => (color === '#F44E3B' ? <button onClick={onClick}>red</button> : undefined)}
+    />,
+  );
+  fireEvent.click(getByText('red'));
+  expect(handleChange.mock.calls[0][0].hex).toEqual('#f44e3b');
+  // The other colors keep the default point
+  expect(getByTitle('#FE9200')).toBeInTheDocument();
+});
