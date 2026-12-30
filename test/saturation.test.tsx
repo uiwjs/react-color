@@ -276,3 +276,25 @@ it('Saturation respects a custom tabIndex', () => {
   render(<Saturation title="sat-tab-index" tabIndex={-1} hsva={{ h: 0, s: 0, v: 68, a: 1 }} />);
   expect(screen.getByTitle('sat-tab-index').getAttribute('tabindex')).toEqual('-1');
 });
+
+it('Saturation calls onKeyDown and onClick', () => {
+  const handleKeyDown = jest.fn();
+  const handleClick = jest.fn();
+  const handleChange = jest.fn();
+  render(
+    <Saturation
+      title="saturation"
+      hsva={{ h: 0, s: 50, v: 50, a: 1 }}
+      onChange={handleChange}
+      onKeyDown={handleKeyDown}
+      onClick={handleClick}
+    />,
+  );
+  const element = screen.getByTitle('saturation');
+  fireEvent.keyDown(element, { key: 'Escape' });
+  fireEvent.keyDown(element, { key: 'ArrowRight' });
+  fireEvent.click(element);
+  expect(handleKeyDown.mock.calls.map(([event]) => event.key)).toEqual(['Escape', 'ArrowRight']);
+  expect(handleClick).toHaveBeenCalledTimes(1);
+  expect(handleChange).toHaveBeenCalledWith({ h: 0, s: 51, v: 50, a: 1 });
+});

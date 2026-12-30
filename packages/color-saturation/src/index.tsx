@@ -16,7 +16,19 @@ export interface SaturationProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 }
 
 const Saturation = React.forwardRef<HTMLDivElement, SaturationProps>((props, ref) => {
-  const { prefixCls = 'w-color-saturation', radius = 0, pointer, className, hue = 0, style, hsva, onChange, ...other } = props;
+  const {
+    prefixCls = 'w-color-saturation',
+    radius = 0,
+    pointer,
+    className,
+    hue = 0,
+    style,
+    hsva,
+    onChange,
+    onKeyDown,
+    onClick,
+    ...other
+  } = props;
   const containerStyle: CSS.Properties<string | number> = {
     width: 200,
     height: 200,
@@ -62,6 +74,7 @@ const Saturation = React.forwardRef<HTMLDivElement, SaturationProps>((props, ref
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
+      onKeyDown?.(event);
       if (!hsva || !onChange) return;
       const step = 1; // 1% step for saturation and value
       let newS = hsva.s;
@@ -94,7 +107,7 @@ const Saturation = React.forwardRef<HTMLDivElement, SaturationProps>((props, ref
         a: hsva.a,
       });
     },
-    [hsva, onChange],
+    [hsva, onChange, onKeyDown],
   );
 
   const pointerElement = useMemo(() => {
@@ -110,9 +123,13 @@ const Saturation = React.forwardRef<HTMLDivElement, SaturationProps>((props, ref
     return <Pointer prefixCls={prefixCls} {...comProps} />;
   }, [hsva, pointer, prefixCls]);
 
-  const handleClick = useCallback((event: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-    (event.target as HTMLElement).focus();
-  }, []);
+  const handleClick = useCallback(
+    (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+      (event.target as HTMLElement).focus();
+      onClick?.(event);
+    },
+    [onClick],
+  );
 
   return (
     <Interactive
