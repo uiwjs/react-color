@@ -129,3 +129,11 @@ it('Compact without a color reports the typed RGB value', () => {
   fireEvent.change(screen.getByLabelText('R'), { target: { value: '200' } });
   expect(handleChange.mock.calls[0][0]).toMatchObject({ hex: '#c80000', rgb: { r: 200, g: 0, b: 0 } });
 });
+
+it('Compact passes the click event to onChange', () => {
+  const handleChange = jest.fn();
+  render(<Compact color="#e27300" onChange={handleChange} />);
+  fireEvent.click(screen.getByTitle('#4D4D4D'));
+  expect(handleChange.mock.calls[0][0].hex).toBe('#4d4d4d');
+  expect(handleChange.mock.calls[0][1].type).toBe('click');
+});

@@ -93,7 +93,10 @@ const Compact = React.forwardRef<HTMLDivElement, CompactProps<React.MouseEvent<H
   } = props;
   const hsva = (typeof color === 'string' && validHex(color) ? hexToHsva(color) : color) as HsvaColor;
   const hex = color ? hsvaToHex(hsva).replace(/^#/, '') : '';
-  const handleChangeCallback = useCallback((hsv: HsvaColor) => onChange && onChange(handleColor(hsv)), [onChange]);
+  const handleChangeCallback = useCallback(
+    (hsv: HsvaColor, evn?: React.MouseEvent<HTMLDivElement, MouseEvent>) => onChange && onChange(handleColor(hsv), evn),
+    [onChange],
+  );
   const handleHex = (value: string | number, evn: React.ChangeEvent<HTMLInputElement>) => {
     if (typeof value === 'string' && validHex(value) && /(3|6)/.test(String(value.length))) {
       handleChangeCallback(hexToHsva(value));
@@ -132,7 +135,7 @@ const Compact = React.forwardRef<HTMLDivElement, CompactProps<React.MouseEvent<H
             ...rectProps?.style,
           },
         }}
-        onChange={(hsvColor) => handleChangeCallback(hsvColor)}
+        onChange={(hsvColor, _, evn) => handleChangeCallback(hsvColor, evn)}
         addonBefore={addonBefore}
         addonAfter={addonAfter}
       />
