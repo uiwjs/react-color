@@ -9,7 +9,7 @@ export { default as Compact, type CompactProps } from '@uiw/react-color-compact'
 export { default as EditableInput, type EditableInputProps } from '@uiw/react-color-editable-input';
 export { default as EditableInputRGBA, type EditableInputRGBAProps } from '@uiw/react-color-editable-input-rgba';
 export { default as EditableInputHSLA, type EditableInputHSLAProps } from '@uiw/react-color-editable-input-hsla';
-export { default as Github, type GithubProps, type GithubPlacement, type GithubRectRenderProps } from '@uiw/react-color-github';
+export { default as Github, type GithubProps, GithubPlacement, type GithubRectRenderProps } from '@uiw/react-color-github';
 export { default as Hue, type HueProps } from '@uiw/react-color-hue';
 export { default as Material, type MaterialProps } from '@uiw/react-color-material';
 export {
