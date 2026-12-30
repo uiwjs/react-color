@@ -194,9 +194,7 @@ const Chrome = React.forwardRef<HTMLDivElement, ChromeProps>((props, ref) => {
                       label="HEX"
                       labelStyle={labelStyle}
                       inputStyle={inputStyle}
-                      value={
-                        hsva.a > 0 && hsva.a < 1 ? hsvaToHexa(hsva).toLocaleUpperCase() : hsvaToHex(hsva).toLocaleUpperCase()
-                      }
+                      value={color && hsva.a < 1 ? hsvaToHexa(hsva).toLocaleUpperCase() : hsvaToHex(hsva).toLocaleUpperCase()}
                       onChange={(_, value) => {
                         if (typeof value === 'string') {
                           handleChange(hexToHsva(/^#/.test(value) ? value : `#${value}`));
