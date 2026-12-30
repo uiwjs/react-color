@@ -199,3 +199,22 @@ it('Wheel oval should pick the color under the pointer', () => {
   expect(pick('y', 100, 100)).toEqual(pick(undefined, 200, 100));
   expect(pick('Y', 25, 150)).toEqual(pick(undefined, 50, 150));
 });
+
+it.each([
+  { direction: 'anticlockwise', angle: 90 },
+  { direction: 'clockwise', angle: 90 },
+  { direction: 'anticlockwise', angle: 180 },
+] as const)('Wheel picks the color that is drawn under the pointer, %p', ({ direction, angle }) => {
+  const handleChange = jest.fn();
+  const { container } = render(<Wheel direction={direction} angle={angle} color="#ff0000" onChange={handleChange} />);
+  // Red starts at the top of the gradient, then the background is rotated
+  const background = container.firstChild!.childNodes[1] as HTMLDivElement;
+  const rotation = Number(/rotateZ\((-?\d+)deg\)/.exec(background.style.transform)![1]) * (Math.PI / 180);
+  const red = { x: 100 + 100 * Math.sin(rotation), y: 100 - 100 * Math.cos(rotation) };
+  const pointer = container.querySelector('.w-color-wheel-pointer') as HTMLDivElement;
+  const [x, y] = pointer.style.transform.match(/-?[\d.]+(?:e-?\d+)?(?=px)/g)!.map(Number);
+  expect(x).toBeCloseTo(red.x);
+  expect(y).toBeCloseTo(red.y);
+  fireEvent(container.firstChild!, new FakeMouseEvent('mousedown', { pageX: red.x, pageY: red.y }));
+  expect(handleChange.mock.calls[0][0].hex).toEqual('#ff0000');
+});
