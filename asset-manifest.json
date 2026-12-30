@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.b13d80b3.css",
-    "main.js": "/static/js/main.2b858979.js",
+    "main.js": "/static/js/main.3fa8f3d4.js",
     "static/css/2313.3fbb407a.chunk.css": "/static/css/2313.3fbb407a.chunk.css",
     "static/js/2313.390a35e6.chunk.js": "/static/js/2313.390a35e6.chunk.js",
     "static/js/5615.b044f415.chunk.js": "/static/js/5615.b044f415.chunk.js",
@@ -58,7 +58,7 @@
     "static/js/2974.838c30fd.chunk.js": "/static/js/2974.838c30fd.chunk.js",
     "index.html": "/index.html",
     "main.b13d80b3.css.map": "/static/css/main.b13d80b3.css.map",
-    "main.2b858979.js.map": "/static/js/main.2b858979.js.map",
+    "main.3fa8f3d4.js.map": "/static/js/main.3fa8f3d4.js.map",
     "2313.3fbb407a.chunk.css.map": "/static/css/2313.3fbb407a.chunk.css.map",
     "2313.390a35e6.chunk.js.map": "/static/js/2313.390a35e6.chunk.js.map",
     "5615.b044f415.chunk.js.map": "/static/js/5615.b044f415.chunk.js.map",
@@ -117,6 +117,6 @@
   "entrypoints": [
     "static/js/react-vendor.aacdd0d9.js",
     "static/css/main.b13d80b3.css",
-    "static/js/main.2b858979.js"
+    "static/js/main.3fa8f3d4.js"
   ]
 }
