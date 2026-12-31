@@ -40,7 +40,9 @@ const Wheel = React.forwardRef<HTMLDivElement, WheelProps>((props, ref) => {
     onChange,
     ...other
   } = props;
-  const hsva = (typeof color === 'string' && validHex(color) ? hexToHsva(color) : color || {}) as HsvaColor;
+  const hsva = (
+    typeof color === 'string' && validHex(color) ? hexToHsva(color) : color || { h: 0, s: 0, v: 100, a: 1 }
+  ) as HsvaColor;
   const hex = color ? hsvaToHex(hsva) : '';
   const wheelProps = { width, direction, angle };
   const positions = getWheelHandlePosition(wheelProps, hsva);
