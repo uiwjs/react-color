@@ -56,7 +56,17 @@ it('Wheel mousedown onChange 2', async () => {
     container: { firstChild },
   } = render(<Wheel color={undefined} onChange={handleChange} />);
   fireEvent(firstChild!, new FakeMouseEvent('mousedown', { pageX: 30, pageY: 33 }));
-  expect(handleChange).toHaveReturnedWith('#000000');
+  const result = getWheelValueFromInput({ width: 200, direction: 'anticlockwise', angle: 180 }, 30, 33);
+  expect(handleChange).toHaveReturnedWith(hsvaToHex({ ...result, v: 100, a: 1 }));
+});
+
+it('Wheel without a color reports opaque RGBA and centers its pointer', () => {
+  const handleChange = jest.fn();
+  const { container } = render(<Wheel onChange={handleChange} />);
+  const pointer = container.querySelector<HTMLElement>('.w-color-wheel-pointer')!;
+  fireEvent(container.firstChild!, new FakeMouseEvent('mousedown', { pageX: 100, pageY: 100 }));
+  expect(handleChange.mock.calls[0][0].rgba).toEqual({ r: 255, g: 255, b: 255, a: 1 });
+  expect(pointer.style.transform.trim()).toBe('translate(100px, 100px)');
 });
 
 it('Wheel direction="clockwise" onChange', async () => {
@@ -65,7 +75,8 @@ it('Wheel direction="clockwise" onChange', async () => {
     container: { firstChild },
   } = render(<Wheel direction="clockwise" color={undefined} onChange={handleChange} />);
   fireEvent(firstChild!, new FakeMouseEvent('mousedown', { pageX: 20, pageY: 1 }));
-  expect(handleChange).toHaveReturnedWith('#000000');
+  const result = getWheelValueFromInput({ width: 200, direction: 'clockwise', angle: 180 }, 20, 1);
+  expect(handleChange).toHaveReturnedWith(hsvaToHex({ ...result, v: 100, a: 1 }));
 });
 
 it('Wheel direction and angle should affect pointer position', () => {
