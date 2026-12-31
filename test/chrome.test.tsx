@@ -181,9 +181,18 @@ it('Chrome horizontal layout uses a row and a wider panel', () => {
       style: expect.objectContaining({
         flexDirection: 'row',
         width: 460,
+        boxSizing: 'content-box',
       }),
     },
   });
+});
+
+it('Chrome sets boxSizing for the horizontal layout only, and `style` can override it', () => {
+  const vertical = render(<Chrome color="#F44E3B" />).container.firstElementChild as HTMLElement;
+  expect(vertical.style.boxSizing).toBe('');
+
+  const custom = render(<Chrome horizontal color="#F44E3B" style={{ boxSizing: 'border-box' }} />);
+  expect((custom.container.firstElementChild as HTMLElement).style.boxSizing).toBe('border-box');
 });
 
 it('Chrome hides alpha inputs when showAlpha is false', () => {

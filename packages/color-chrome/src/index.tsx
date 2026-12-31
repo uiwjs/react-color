@@ -94,6 +94,8 @@ const Chrome = React.forwardRef<HTMLDivElement, ChromeProps>((props, ref) => {
     flexDirection: horizontal ? 'row' : 'column',
     width: horizontal ? 460 : 230,
     padding: 0,
+    // The two 230px columns need all of the 460px, a `border-box` reset would take the border out of it.
+    ...(horizontal ? { boxSizing: 'content-box' as const } : {}),
     ...style,
   } as CSS.Properties<string | number>;
 
